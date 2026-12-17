@@ -7,6 +7,10 @@ window;
 Splitting();
 
 const BTN = document.querySelector('.birthday-button__button');
+
+// ← جديد: حجم التكبير حسب عرض شاشة التليفون
+const FULL = window.innerWidth / 300;
+
 const SOUNDS = {
   CHEER: new Audio(
   'https://s3-us-west-2.amazonaws.com/s.cdpn.io/605876/cheer.mp3'),
@@ -201,7 +205,7 @@ const RESET = () => {
     scale: 0,
     transformOrigin: '50% 50%' });
 
-  set('.birthday-button', { scale: 0.6, x: 0, y: 0 });
+  set('.birthday-button', { scale: FULL * 0.6, x: 0, y: 0 }); // ← اتغيّر (كان 0.6)
   set('.birthday-button__cake', { display: 'none' });
   set('.cake__candle', { scaleY: 0, transformOrigin: '50% 100%' });
 };
@@ -219,7 +223,7 @@ const MASTER_TL = timeline({
 set('.birthday-button__cake', { display: 'block' }).
 to('.birthday-button', {
   onStart: () => SOUNDS.CHEER.play(),
-  scale: 1,
+  scale: FULL, // ← اتغيّر (كان 1)
   duration: 0.2 }).
 
 to('.char', { '--char-sat': 70, '--char-light': 65, duration: 0.2 }, 0).
