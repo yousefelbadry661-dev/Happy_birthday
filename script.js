@@ -9,7 +9,7 @@ Splitting();
 const BTN = document.querySelector('.birthday-button__button');
 
 // ← جديد: حجم التكبير حسب عرض شاشة التليفون
-const FULL = window.innerWidth / 300;
+const FULL = window.innerWidth / 390;
 
 const SOUNDS = {
   CHEER: new Audio(
